@@ -1,64 +1,82 @@
 <?php
 
+namespace Tests\Feature\Settings;
+
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
+use Tests\TestCase;
 
-beforeEach(function () {});
+class SecurityTest extends TestCase
+{
+    use RefreshDatabase;
 
-test('security settings page can be rendered', function () {
-    $user = User::factory()->create();
+    protected function setUp(): void
+    {
+        parent::setUp();
 
-    $response = $this->actingAs($user)
-        ->get(route('security.edit'));
+    }
 
-    $response->assertOk();
-});
+    public function test_security_settings_page_can_be_rendered(): void
+    {
+        $user = User::factory()->create();
 
-test('security settings page renders without two factor when feature is disabled', function () {
-    config(['fortify.features' => []]);
+        $response = $this->actingAs($user)
+            ->get(route('security.edit'));
 
-    $user = User::factory()->create();
+        $response->assertOk();
 
-    $this->actingAs($user)
-        ->get(route('security.edit'))
-        ->assertOk()
-        ->assertSee('Update password')
-        ->assertDontSee('Manage your passkeys for passwordless sign-in')
-        ->assertDontSee('Add a passkey to sign in without a password')
-        ->assertDontSee('Two-factor authentication');
-});
+    }
 
-test('password can be updated', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password'),
-    ]);
+    public function test_security_settings_page_renders_without_two_factor_when_feature_is_disabled(): void
+    {
+        config(['fortify.features' => []]);
 
-    $this->actingAs($user);
+        $user = User::factory()->create();
 
-    $response = Livewire::test('pages::settings.security')
-        ->set('current_password', 'password')
-        ->set('password', 'new-password')
-        ->set('password_confirmation', 'new-password')
-        ->call('updatePassword');
+        $this->actingAs($user)
+            ->get(route('security.edit'))
+            ->assertOk()
+            ->assertSee('Update password')
+            ->assertDontSee('Manage your passkeys for passwordless sign-in')
+            ->assertDontSee('Add a passkey to sign in without a password')
+            ->assertDontSee('Two-factor authentication');
+    }
 
-    $response->assertHasNoErrors();
+    public function test_password_can_be_updated(): void
+    {
+        $user = User::factory()->create([
+            'password' => Hash::make('password'),
+        ]);
 
-    expect(Hash::check('new-password', $user->refresh()->password))->toBeTrue();
-});
+        $this->actingAs($user);
 
-test('correct password must be provided to update password', function () {
-    $user = User::factory()->create([
-        'password' => Hash::make('password'),
-    ]);
+        $response = Livewire::test('pages::settings.security')
+            ->set('current_password', 'password')
+            ->set('password', 'new-password')
+            ->set('password_confirmation', 'new-password')
+            ->call('updatePassword');
 
-    $this->actingAs($user);
+        $response->assertHasNoErrors();
 
-    $response = Livewire::test('pages::settings.security')
-        ->set('current_password', 'wrong-password')
-        ->set('password', 'new-password')
-        ->set('password_confirmation', 'new-password')
-        ->call('updatePassword');
+        $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+    }
 
-    $response->assertHasErrors(['current_password']);
-});
+    public function test_correct_password_must_be_provided_to_update_password(): void
+    {
+        $user = User::factory()->create([
+            'password' => Hash::make('password'),
+        ]);
+
+        $this->actingAs($user);
+
+        $response = Livewire::test('pages::settings.security')
+            ->set('current_password', 'wrong-password')
+            ->set('password', 'new-password')
+            ->set('password_confirmation', 'new-password')
+            ->call('updatePassword');
+
+        $response->assertHasErrors(['current_password']);
+    }
+}

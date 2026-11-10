@@ -1,6 +1,12 @@
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
-
+:root {
+    --portal-primary: #1D4ED8;
+    --portal-secondary: #0F766E;
+    --portal-accent: #F59E0B;
+    --portal-background: #F8FAFC;
+    --portal-text: #1E293B;
+}
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
@@ -64,3 +70,131 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+/* Menú principal */
+.portal-menu {
+    background-color: var(--portal-secondary);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.portal-menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.portal-menu a:hover {
+    color: var(--portal-accent);
+}
+
+.portal-menu button {
+    background-color: var(--portal-primary);
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.portal-menu button:hover {
+    background-color: var(--portal-accent);
+    color: var(--portal-text);
+}
+
+body {
+    background-color: var(--portal-background);
+    color: var(--portal-text);
+}
+
+h1, h2, h3 {
+    color: var(--portal-primary);
+}
+
+a {
+    color: var(--portal-primary);
+}
+
+a:hover {
+    color: var(--portal-secondary);
+}
+
+.portal-button {
+    background-color: var(--portal-primary);
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.portal-button:hover {
+    background-color: var(--portal-accent);
+    color: var(--portal-text);
+}
+
+.portal-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.portal-table th {
+    background-color: var(--portal-secondary);
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+.portal-table td {
+    color: var(--portal-text);
+    padding: 10px;
+    border: 1px solid #E2E8F0;
+}
+
+.portal-form {
+    max-width: 550px;
+    margin: 20px 0;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+.portal-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    color: var(--portal-text);
+    font-weight: bold;
+}
+
+.portal-form input,
+.portal-form select,
+.portal-form textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+    color: var(--portal-text);
+}
+
+.portal-form textarea {
+    min-height: 90px;
+}
+
+.portal-form p {
+    color: #B91C1C;
+    margin-top: 5px;
+}
+
+.portal-table {
+    margin: 15px 0 25px;
+}
+
+.portal-table th,
+.portal-table td {
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+}

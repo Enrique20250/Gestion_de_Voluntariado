@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class VoluntarioController extends Controller
 {
-    public function inicio()
+     public function inicio()
     {
         $actividades = [
             [
@@ -22,6 +22,7 @@ class VoluntarioController extends Controller
                 'estado' => 'Disponible'
             ],
         ];
+
         return view('voluntario.inicio', compact('actividades'));
     }
 }
