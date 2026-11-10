@@ -18,6 +18,7 @@ class VerificarTipoUsuario
         if ($request->user()->tipo_usuario !== $tipo) {
             abort(403);
         }
+
         return $next($request);
     }
 }

@@ -1,47 +1,64 @@
 @extends('layouts.app')
 @section('content')
-<h2>Panel del Voluntario</h2>
-<h3>Actividades disponibles</h3>
-<table class="portal-table">
-    <thead>
-        <tr>
-            <th>Actividad</th>
-            <th>Fecha</th>
-            <th>Ubicación</th>
-            <th>Estado</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($actividades as $actividad)
-            <tr>
-                <td>{{ $actividad['nombre'] }}</td>
-                <td>{{ $actividad['fecha'] }}</td>
-                <td>{{ $actividad['ubicacion'] }}</td>
-                <td>{{ $actividad['estado'] }}</td>
-            </tr>
-        @endforeach
-    </tbody>
-</table>
-<h3>Postular a una actividad</h3>
-<form class="portal-form" action="#" method="POST">
+    <h2>Panel del Voluntario</h2>
+    <h3>Actividades disponibles</h3>
+    @if ($actividades->isEmpty())
+        <p>No hay actividades disponibles por el momento.</p>
+    @else
+        <table class="portal-table">
+            <thead>
+                <tr>
+                    <th>Actividad</th>
+                    <th>Descripción</th>
+                    <th>Fecha</th>
+                    <th>Ubicación</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($actividades as $actividad)
+                    <tr>
+                        <td>{{ $actividad->nombre }}</td>
+                        <td>{{ $actividad->descripcion }}</td>
+                        <td>{{ $actividad->fecha }}</td>
+                        <td>{{ $actividad->ubicacion }}</td>
+                        <td>{{ $actividad->estado }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+    <h3>Inscribirse en una actividad</h3>
+
+@if (session('success'))
+    <p>{{ session('success') }}</p>
+@endif
+
+@if (session('error'))
+    <p>{{ session('error') }}</p>
+@endif
+<form class="portal-form" action="{{ route('voluntario.inscribirse') }}" method="POST">
     @csrf
-    <label for="actividad">Actividad:</label>
-    <select name="actividad" id="actividad" required>
+    <label for="actividad_id">Actividad:</label>
+    <select name="actividad_id" id="actividad_id" required>
         <option value="">Selecciona una actividad</option>
         @foreach ($actividades as $actividad)
-            <option value="{{ $actividad['nombre'] }}">
-                {{ $actividad['nombre'] }}
+            <option value="{{ $actividad->id }}"
+                {{ old('actividad_id') == $actividad->id ? 'selected' : '' }}>
+                {{ $actividad->nombre }}
             </option>
         @endforeach
     </select>
-    @error('actividad')
+    @error('actividad_id')
         <p>{{ $message }}</p>
     @enderror
-    <label for="motivo">Motivo de postulación:</label>
-    <textarea name="motivo" id="motivo" required></textarea>
+    <label for="motivo">Motivo de inscripción:</label>
+    <textarea name="motivo" id="motivo" required>{{ old('motivo') }}</textarea>
     @error('motivo')
         <p>{{ $message }}</p>
     @enderror
-    <button class="portal-button" type="submit">Enviar postulación</button>
+    <button class="portal-button" type="submit">
+        Enviar inscripción
+    </button>
 </form>
 @endsection

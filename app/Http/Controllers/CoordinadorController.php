@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
 
 class CoordinadorController extends Controller
 {
-     public function inicio()
+    public function inicio(): View
     {
         $postulaciones = [
             [
                 'voluntario' => 'Juan Pérez',
                 'actividad' => 'Limpieza de parques',
                 'fecha' => '15/11/2026',
-                'estado' => 'Pendiente'
+                'estado' => 'Pendiente',
             ],
             [
                 'voluntario' => 'María López',
                 'actividad' => 'Apoyo comunitario',
                 'fecha' => '20/11/2026',
-                'estado' => 'Pendiente'
+                'estado' => 'Pendiente',
             ],
         ];
 
