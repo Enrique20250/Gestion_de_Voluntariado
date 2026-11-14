@@ -13,10 +13,13 @@ Route::view('/dashboard', 'dashboard')
 Route::get('/voluntario', [VoluntarioController::class, 'inicio'])
     ->middleware(['auth', 'tipo.usuario:voluntario'])
     ->name('voluntario.inicio');
-Route::get('/coordinador', [CoordinadorController::class, 'inicio'])
-    ->middleware(['auth', 'tipo.usuario:coordinador'])
-    ->name('coordinador.inicio');
 Route::post('/voluntario/inscribirse', [VoluntarioController::class, 'inscribirse'])
     ->middleware(['auth', 'tipo.usuario:voluntario'])
     ->name('voluntario.inscribirse');
+Route::get('/coordinador', [CoordinadorController::class, 'inicio'])
+    ->middleware(['auth', 'tipo.usuario:coordinador'])
+    ->name('coordinador.inicio');
+Route::post('/coordinador/actividades', [CoordinadorController::class, 'guardarActividad'])
+    ->middleware(['auth', 'tipo.usuario:coordinador'])
+    ->name('coordinador.actividades.guardar');
 require __DIR__.'/settings.php';
