@@ -12,7 +12,7 @@ class ActividadSeeder extends Seeder
      */
     public function run(): void
     {
-          Actividad::create([
+        Actividad::create([
             'nombre' => 'Limpieza de parques',
             'descripcion' => 'Jornada de limpieza y cuidado de áreas verdes.',
             'fecha' => '2026-11-15',

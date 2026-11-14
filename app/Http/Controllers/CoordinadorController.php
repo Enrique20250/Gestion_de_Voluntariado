@@ -17,10 +17,8 @@ class CoordinadorController extends Controller
             ->get();
 
         $actividades = Actividad::orderBy('fecha')->get();
-
         return view('coordinador.inicio', compact('postulaciones', 'actividades'));
-    }
-
+      }
     public function guardarActividad(Request $request): RedirectResponse
     {
         $datos = $request->validate([
@@ -29,9 +27,7 @@ class CoordinadorController extends Controller
             'fecha' => ['required', 'date'],
             'ubicacion' => ['required', 'string', 'max:255'],
         ]);
-
         Actividad::create($datos);
-
         return redirect()->route('coordinador.inicio')
             ->with('success', 'La actividad se registró correctamente.');
     }
