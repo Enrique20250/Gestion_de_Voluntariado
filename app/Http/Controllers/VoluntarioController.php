@@ -2,39 +2,42 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
 use App\Models\Actividad;
 use App\Models\Inscripcion;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class VoluntarioController extends Controller
 {
-       public function inicio(): View
+    public function inicio(): View
     {
         $actividades = Actividad::where('estado', 'Disponible')
             ->orderBy('fecha')
             ->get();
+
         return view('voluntario.inicio', compact('actividades'));
     }
-    public function inscribirse(Request $request): RedirectResponse
-{
-    $datos = $request->validate([
-        'actividad_id' => ['required', 'exists:actividades,id'],
-        'motivo' => ['required', 'string', 'min:10', 'max:500'],
-    ]);
-    $existe = Inscripcion::where('user_id', auth()->id())
-        ->where('actividad_id', $datos['actividad_id'])
-        ->exists();
 
-    if ($existe) {
-        return back()->with('error', 'Ya estás inscrito en esta actividad.');
+    public function inscribirse(Request $request): RedirectResponse
+    {
+        $datos = $request->validate([
+            'actividad_id' => ['required', 'exists:actividades,id'],
+            'motivo' => ['required', 'string', 'min:10', 'max:500'],
+        ]);
+        $existe = Inscripcion::where('user_id', auth()->id())
+            ->where('actividad_id', $datos['actividad_id'])
+            ->exists();
+
+        if ($existe) {
+            return back()->with('error', 'Ya estás inscrito en esta actividad.');
+        }
+        Inscripcion::create([
+            'user_id' => auth()->id(),
+            'actividad_id' => $datos['actividad_id'],
+            'motivo' => $datos['motivo'],
+        ]);
+
+        return back()->with('success', 'Tu inscripción se registró correctamente.');
     }
-    Inscripcion::create([
-        'user_id' => auth()->id(),
-        'actividad_id' => $datos['actividad_id'],
-        'motivo' => $datos['motivo'],
-    ]);
-    return back()->with('success', 'Tu inscripción se registró correctamente.');
-}
 }

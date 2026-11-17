@@ -11,14 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('inscripciones', function (Blueprint $table) {
+        Schema::create('inscripciones', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')
-            ->constrained('users')
-            ->cascadeOnDelete();
+                ->constrained('users')
+                ->cascadeOnDelete();
             $table->foreignId('actividad_id')
-            ->constrained('actividades')
-            ->cascadeOnDelete();
+                ->constrained('actividades')
+                ->cascadeOnDelete();
             $table->text('motivo');
             $table->string('estado')->default('Pendiente');
             $table->timestamps();

@@ -7,14 +7,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Actividad extends Model
 {
-     protected $table = 'actividades';
-     protected $fillable = [
+    protected $table = 'actividades';
+
+    protected $fillable = [
         'nombre',
         'descripcion',
         'fecha',
         'ubicacion',
         'estado',
     ];
+
+    /**
+     * @return HasMany<Inscripcion, $this>
+     */
     public function inscripciones(): HasMany
     {
         return $this->hasMany(Inscripcion::class);
