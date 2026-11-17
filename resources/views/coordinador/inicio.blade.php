@@ -17,7 +17,22 @@
                     <td>{{ $postulacion->usuario->name }}</td>
                     <td>{{ $postulacion->actividad->nombre }}</td>
                     <td>{{ $postulacion->actividad->fecha }}</td>
-                    <td>{{ $postulacion->estado }}</td>
+                   <td> {{ $postulacion->estado }}
+    @if ($postulacion->estado == 'Pendiente')
+        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
+            @csrf
+            @method('PATCH')
+            <input type="hidden" name="estado" value="Aprobada">
+            <button type="submit">Aprobar</button>
+        </form>
+        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
+            @csrf
+            @method('PATCH')
+            <input type="hidden" name="estado" value="Rechazada">
+            <button type="submit">Rechazar</button>
+        </form>
+    @endif
+            </td>
                 </tr>
             @empty
                 <tr>

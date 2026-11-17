@@ -35,4 +35,16 @@ class CoordinadorController extends Controller
         return redirect()->route('coordinador.inicio')
             ->with('success', 'La actividad se registró correctamente.');
     }
+
+    public function actualizarEstado(Request $request, Inscripcion $inscripcion): RedirectResponse
+    {
+        $datos = $request->validate([
+            'estado' => ['required', 'in:Aprobada,Rechazada'],
+        ]);
+
+        $inscripcion->update($datos);
+
+        return redirect()->route('coordinador.inicio')
+            ->with('success', 'El estado de la inscripción se actualizó correctamente.');
+    }
 }
