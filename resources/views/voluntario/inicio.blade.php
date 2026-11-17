@@ -61,4 +61,29 @@
         Enviar inscripción
     </button>
 </form>
+<h3>Mis inscripciones</h3>
+@if ($inscripciones->isEmpty())
+    <p>Aún no tienes inscripciones registradas.</p>
+@else
+    <table class="portal-table">
+        <thead>
+            <tr>
+                <th>Actividad</th>
+                <th>Fecha</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($inscripciones as $inscripcion)
+                <tr>
+                    <td>{{ $inscripcion->actividad->nombre }}</td>
+                    <td>{{ $inscripcion->actividad->fecha }}</td>
+                    <td>{{ $inscripcion->motivo }}</td>
+                    <td>{{ $inscripcion->estado }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+@endif
 @endsection

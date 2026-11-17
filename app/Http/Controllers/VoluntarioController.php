@@ -11,14 +11,16 @@ use Illuminate\Http\Request;
 class VoluntarioController extends Controller
 {
     public function inicio(): View
-    {
-        $actividades = Actividad::where('estado', 'Disponible')
-            ->orderBy('fecha')
-            ->get();
-
-        return view('voluntario.inicio', compact('actividades'));
-    }
-
+{
+    $actividades = Actividad::where('estado', 'Disponible')
+        ->orderBy('fecha')
+        ->get();
+    $inscripciones = Inscripcion::with('actividad')
+        ->where('user_id', auth()->id())
+        ->orderBy('created_at', 'desc')
+        ->get();
+    return view('voluntario.inicio', compact('actividades', 'inscripciones'));
+}
     public function inscribirse(Request $request): RedirectResponse
     {
         $datos = $request->validate([
