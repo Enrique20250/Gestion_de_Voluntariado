@@ -37,31 +37,26 @@
         @error('nombre')
             <p>{{ $message }}</p>
         @enderror
-
         <label for="descripcion">Descripción de la actividad:</label>
         <textarea name="descripcion" id="descripcion" required>{{ old('descripcion') }}</textarea>
         @error('descripcion')
             <p>{{ $message }}</p>
         @enderror
-
         <label for="fecha">Fecha:</label>
         <input type="date" name="fecha" id="fecha" value="{{ old('fecha') }}" required>
         @error('fecha')
             <p>{{ $message }}</p>
         @enderror
-
         <label for="ubicacion">Ubicación:</label>
         <input type="text" name="ubicacion" id="ubicacion" value="{{ old('ubicacion') }}" required>
         @error('ubicacion')
             <p>{{ $message }}</p>
         @enderror
-
         <label for="perfil">Perfil del voluntario:</label>
         <textarea name="perfil" id="perfil" required>{{ old('perfil') }}</textarea>
         @error('perfil')
             <p>{{ $message }}</p>
         @enderror
-
         <button class="portal-button" type="submit">Registrar actividad</button>
     </form>
     <h3>Actividades registradas</h3>
