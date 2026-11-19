@@ -28,10 +28,10 @@ class CoordinadorController extends Controller
             'descripcion' => ['required', 'string', 'max:1000'],
             'fecha' => ['required', 'date'],
             'ubicacion' => ['required', 'string', 'max:255'],
+            'perfil' => ['required', 'string', 'max:1000'],
         ]);
 
         Actividad::create($datos);
-
         return redirect()->route('coordinador.inicio')
             ->with('success', 'La actividad se registró correctamente.');
     }
