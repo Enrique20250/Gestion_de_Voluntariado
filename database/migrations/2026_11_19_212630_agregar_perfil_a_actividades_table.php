@@ -10,19 +10,19 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::table('actividades', function (Blueprint $table) {
-        $table->text('perfil')->nullable()->after('ubicacion');
-    });
-}
+    {
+        Schema::table('actividades', function (Blueprint $table) {
+            $table->text('perfil')->nullable()->after('ubicacion');
+        });
+    }
 
-/**
- * Reverse the migrations.
- */
-public function down(): void
-{
-    Schema::table('actividades', function (Blueprint $table) {
-        $table->dropColumn('perfil');
-    });
-}
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('actividades', function (Blueprint $table) {
+            $table->dropColumn('perfil');
+        });
+    }
 };

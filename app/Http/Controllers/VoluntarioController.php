@@ -11,16 +11,18 @@ use Illuminate\Http\Request;
 class VoluntarioController extends Controller
 {
     public function inicio(): View
-{
-    $actividades = Actividad::where('estado', 'Disponible')
-        ->orderBy('fecha')
-        ->get();
-    $inscripciones = Inscripcion::with('actividad')
-        ->where('user_id', auth()->id())
-        ->orderBy('created_at', 'desc')
-        ->get();
-    return view('voluntario.inicio', compact('actividades', 'inscripciones'));
-}
+    {
+        $actividades = Actividad::where('estado', 'Disponible')
+            ->orderBy('fecha')
+            ->get();
+        $inscripciones = Inscripcion::with('actividad')
+            ->where('user_id', auth()->id())
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('voluntario.inicio', compact('actividades', 'inscripciones'));
+    }
+
     public function inscribirse(Request $request): RedirectResponse
     {
         $datos = $request->validate([
@@ -41,5 +43,19 @@ class VoluntarioController extends Controller
         ]);
 
         return back()->with('success', 'Tu inscripción se registró correctamente.');
+    }
+
+    public function certificado(Inscripcion $inscripcion): View
+    {
+        if (
+            $inscripcion->user_id !== auth()->id() ||
+            $inscripcion->estado !== 'Aprobada' ||
+            $inscripcion->asistencia !== 1 ||
+            $inscripcion->actividad->fecha >= now()->toDateString()
+        ) {
+            abort(403);
+        }
+
+        return view('voluntario.certificado', compact('inscripcion'));
     }
 }

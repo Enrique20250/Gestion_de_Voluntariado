@@ -10,12 +10,12 @@ class Actividad extends Model
     protected $table = 'actividades';
 
     protected $fillable = [
-       'nombre',
-       'descripcion',
-       'fecha',
-       'ubicacion',
-       'perfil',
-       'estado',
+        'nombre',
+        'descripcion',
+        'fecha',
+        'ubicacion',
+        'perfil',
+        'estado',
     ];
 
     /**

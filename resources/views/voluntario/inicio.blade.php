@@ -72,6 +72,7 @@
                 <th>Fecha</th>
                 <th>Motivo</th>
                 <th>Estado</th>
+                <th>Certificado</th>
             </tr>
         </thead>
         <tbody>
@@ -81,6 +82,19 @@
                     <td>{{ $inscripcion->actividad->fecha }}</td>
                     <td>{{ $inscripcion->motivo }}</td>
                     <td>{{ $inscripcion->estado }}</td>
+                    <td>
+    @if (
+        $inscripcion->estado == 'Aprobada' &&
+        $inscripcion->asistencia == 1 &&
+        $inscripcion->actividad->fecha < now()->toDateString()
+    )
+        <a href="{{ route('voluntario.certificado', $inscripcion->id) }}">
+            Ver certificado
+        </a>
+    @else
+        No disponible
+    @endif
+</td>
                 </tr>
             @endforeach
         </tbody>
