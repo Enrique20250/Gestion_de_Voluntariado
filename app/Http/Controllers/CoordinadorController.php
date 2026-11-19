@@ -32,6 +32,7 @@ class CoordinadorController extends Controller
         ]);
 
         Actividad::create($datos);
+
         return redirect()->route('coordinador.inicio')
             ->with('success', 'La actividad se registró correctamente.');
     }
@@ -46,5 +47,17 @@ class CoordinadorController extends Controller
 
         return redirect()->route('coordinador.inicio')
             ->with('success', 'El estado de la inscripción se actualizó correctamente.');
+    }
+
+    public function actualizarAsistencia(Request $request, Inscripcion $inscripcion): RedirectResponse
+    {
+        $datos = $request->validate([
+            'asistencia' => ['required', 'boolean'],
+        ]);
+
+        $inscripcion->update($datos);
+
+        return redirect()->route('coordinador.inicio')
+            ->with('success', 'La asistencia se registró correctamente.');
     }
 }

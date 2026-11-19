@@ -25,4 +25,7 @@ Route::post('/coordinador/actividades', [CoordinadorController::class, 'guardarA
 Route::patch('/coordinador/inscripciones/{inscripcion}', [CoordinadorController::class, 'actualizarEstado'])
     ->middleware(['auth', 'tipo.usuario:coordinador'])
     ->name('coordinador.inscripciones.actualizar');
+Route::patch('/coordinador/inscripciones/{inscripcion}/asistencia', [CoordinadorController::class, 'actualizarAsistencia'])
+    ->middleware(['auth', 'tipo.usuario:coordinador'])
+    ->name('coordinador.inscripciones.asistencia');
 require __DIR__.'/settings.php';

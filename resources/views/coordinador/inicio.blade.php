@@ -2,45 +2,72 @@
 @section('content')
     <h2>Panel del Coordinador</h2>
     <h3>Postulaciones recibidas</h3>
-    <table class="portal-table">
-        <thead>
+ 
+<table class="portal-table">
+    <thead>
+        <tr>
+            <th>Voluntario</th>
+            <th>Actividad</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Asistencia</th>
+        </tr>
+    </thead>
+    <tbody>
+        @forelse ($postulaciones as $postulacion)
             <tr>
-                <th>Voluntario</th>
-                <th>Actividad</th>
-                <th>Fecha</th>
-                <th>Estado</th>
+                <td>{{ $postulacion->usuario->name }}</td>
+                <td>{{ $postulacion->actividad->nombre }}</td>
+                <td>{{ $postulacion->actividad->fecha }}</td>
+                <td>
+                        {{ $postulacion->estado }}
+                    @if ($postulacion->estado == 'Pendiente')
+                        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <input type="hidden" name="estado" value="Aprobada">
+                            <button type="submit">Aprobar</button>
+                        </form>
+                        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <input type="hidden" name="estado" value="Rechazada">
+                            <button type="submit">Rechazar</button>
+                        </form>
+                    @endif
+                </td>
+                <td>
+                    @if ($postulacion->estado == 'Aprobada')
+                        @if ($postulacion->asistencia === null)
+                            <form action="{{ route('coordinador.inscripciones.asistencia', $postulacion->id) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <input type="hidden" name="asistencia" value="1">
+                                <button type="submit">Asistió</button>
+                            </form>
+                            <form action="{{ route('coordinador.inscripciones.asistencia', $postulacion->id) }}" method="POST">
+                                @csrf
+                                @method('PATCH')
+                                <input type="hidden" name="asistencia" value="0">
+                                <button type="submit">No asistió</button>
+                            </form>
+                        @elseif ($postulacion->asistencia)
+                            Asistió
+                        @else
+                            No asistió
+                        @endif
+                    @else
+                        Pendiente de aprobación
+                    @endif
+                </td>
             </tr>
-        </thead>
-        <tbody>
-            @forelse ($postulaciones as $postulacion)
-                <tr>
-                    <td>{{ $postulacion->usuario->name }}</td>
-                    <td>{{ $postulacion->actividad->nombre }}</td>
-                    <td>{{ $postulacion->actividad->fecha }}</td>
-                   <td> {{ $postulacion->estado }}
-    @if ($postulacion->estado == 'Pendiente')
-        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
-            @csrf
-            @method('PATCH')
-            <input type="hidden" name="estado" value="Aprobada">
-            <button type="submit">Aprobar</button>
-        </form>
-        <form action="{{ route('coordinador.inscripciones.actualizar', $postulacion->id) }}" method="POST">
-            @csrf
-            @method('PATCH')
-            <input type="hidden" name="estado" value="Rechazada">
-            <button type="submit">Rechazar</button>
-        </form>
-    @endif
-            </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4">Todavía no hay inscripciones registradas.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+        @empty
+            <tr>
+                <td colspan="5">Todavía no hay inscripciones registradas.</td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
     <h3>Registrar una actividad</h3>
     @if (session('success'))
         <p>{{ session('success') }}</p>

@@ -14,6 +14,7 @@ class Inscripcion extends Model
         'actividad_id',
         'motivo',
         'estado',
+        'asistencia',
     ];
 
     /**
