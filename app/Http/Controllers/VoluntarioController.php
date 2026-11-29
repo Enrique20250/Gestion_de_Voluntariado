@@ -47,12 +47,11 @@ class VoluntarioController extends Controller
 
     public function certificado(Inscripcion $inscripcion): View
     {
-        if (
-            $inscripcion->user_id !== auth()->id() ||
-            $inscripcion->estado !== 'Aprobada' ||
-            $inscripcion->asistencia !== 1 ||
-            $inscripcion->actividad->fecha >= now()->toDateString()
-        ) {
+        $esPropietario = (int) $inscripcion->user_id === (int) auth()->id();
+        $estaAprobada = (string) $inscripcion->estado === 'Aprobada';
+        $tieneAsistencia = (bool) $inscripcion->asistencia;
+        $actividadFinalizada = $inscripcion->actividad->fecha < now()->toDateString();
+        if (! $esPropietario || ! $estaAprobada || ! $tieneAsistencia || ! $actividadFinalizada) {
             abort(403);
         }
 
