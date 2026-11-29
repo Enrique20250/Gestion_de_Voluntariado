@@ -23,6 +23,23 @@ class VoluntarioController extends Controller
         return view('voluntario.inicio', compact('actividades', 'inscripciones'));
     }
 
+    public function perfil(): View
+    {
+        return view('voluntario.perfil');
+    }
+
+    public function actualizarPerfil(Request $request): RedirectResponse
+    {
+        $datos = $request->validate([
+            'habilidades' => ['required', 'string', 'max:1000'],
+            'intereses' => ['required', 'string', 'max:1000'],
+        ]);
+
+        auth()->user()->update($datos);
+
+        return back()->with('success', 'Tu perfil se actualizó correctamente.');
+    }
+
     public function inscribirse(Request $request): RedirectResponse
     {
         $datos = $request->validate([

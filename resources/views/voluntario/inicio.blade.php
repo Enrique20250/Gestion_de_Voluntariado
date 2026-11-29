@@ -1,6 +1,9 @@
 @extends('layouts.app')
 @section('content')
     <h2>Panel del Voluntario</h2>
+    <p>
+    <a href="{{ route('voluntario.perfil') }}">Mi perfil</a>
+    </p>
     <h3>Actividades disponibles</h3>
     @if ($actividades->isEmpty())
         <p>No hay actividades disponibles por el momento.</p>

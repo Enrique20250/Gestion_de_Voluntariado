@@ -32,7 +32,7 @@ use Illuminate\Support\Str;
  * @property-read Collection<int, Membership> $teamMemberships
  * @property-read Collection<int, Team> $teams
  */
-#[Fillable(['name', 'email', 'password', 'tipo_usuario'])]
+#[Fillable(['name', 'email', 'password', 'tipo_usuario', 'habilidades', 'intereses'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable
 {

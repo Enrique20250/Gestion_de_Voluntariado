@@ -31,4 +31,10 @@ Route::patch('/coordinador/inscripciones/{inscripcion}/asistencia', [Coordinador
 Route::get('/voluntario/certificado/{inscripcion}', [VoluntarioController::class, 'certificado'])
     ->middleware(['auth', 'tipo.usuario:voluntario'])
     ->name('voluntario.certificado');
+Route::get('/voluntario/perfil', [VoluntarioController::class, 'perfil'])
+    ->middleware(['auth', 'tipo.usuario:voluntario'])
+    ->name('voluntario.perfil');
+Route::put('/voluntario/perfil', [VoluntarioController::class, 'actualizarPerfil'])
+    ->middleware(['auth', 'tipo.usuario:voluntario'])
+    ->name('voluntario.perfil.actualizar');
 require __DIR__.'/settings.php';
